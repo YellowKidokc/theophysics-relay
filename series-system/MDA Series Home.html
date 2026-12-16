@@ -388,6 +388,19 @@ a.skip-link:focus{top:0}
 .sd-sub small{font:.62rem var(--mono);color:var(--text-muted)}
 @media(max-width:760px){.sd-row{grid-template-columns:1fr}.sd-sub{grid-template-columns:1fr 1fr}.sd-big{flex-wrap:wrap}}
 
+
+/* ═══════ COMPONENT:section:proof-boxes (validation, first thing seen) ═══════ */
+.pb{max-width:var(--max);margin:0 auto;padding:1.2rem 1.5rem 0}
+.pb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.pb-b{--c:91,155,213;display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;padding:1rem 1.15rem;border-radius:9px;
+  border:1px solid rgba(var(--c),.45);border-top:3px solid rgb(var(--c));background:linear-gradient(180deg,rgba(var(--c),.12),rgba(var(--c),.03));transition:all .15s}
+.pb-b:hover{background:rgba(var(--c),.18);transform:translateY(-2px)}
+.pb-b b{font:600 1.9rem var(--display);line-height:1;color:rgb(var(--c))}
+.pb-b span{font:500 .95rem var(--sans);color:#fff;margin-top:.2rem}
+.pb-b small{font:.62rem var(--mono);color:var(--text-muted);letter-spacing:.04em}
+.pb .c-lean{--c:91,155,213}.pb .c-z3{--c:212,175,55}.pb .c-zen{--c:127,199,127}.pb .c-iso{--c:167,139,250}
+@media(max-width:760px){.pb-grid{grid-template-columns:1fr 1fr}}
+
 /* ═══════ Responsive ═══════ */
 @media(max-width:640px){
   .pe-hero-cta{flex-direction:column;align-items:center}
@@ -408,13 +421,12 @@ a.skip-link:focus{top:0}
 
 <!-- BEGIN:COMPONENT:topbar:header-mda-home -->
 <header class="pe-header" id="pe-header" data-component="topbar" data-name="header-mda-home">
-  <a href="/" class="pe-brand">
+  <a href="/mda/" class="pe-brand" id="brand-home">
     <span class="pe-mark">χ</span>
     <span class="pe-name">Faith thru Physics <span>//</span> MDA</span>
   </a>
   <nav class="pe-nav" aria-label="MDA series navigation">
-    <a href="/" style="color:var(--accent)">Home</a>
-    <a href="/mda/" style="color:var(--accent)">Series Home</a>
+    <a href="/mda/" id="nav-home" style="color:var(--accent)">Home</a>
     <span style="color:#333;margin:0 .2rem">|</span>
     <a href="#articles">Articles</a>
     <a href="#videos">Start Here</a>
@@ -440,16 +452,23 @@ a.skip-link:focus{top:0}
     <div class="ts-kick">Faith thru Physics · Move 1 — The Diagnosis</div>
     <h1 id="series-title">The Moral Decline of America</h1>
     <p class="ts-sub">Nine domains. 125 years. Five generations. One coherence field.</p>
-    <div class="cred" id="credentials">
-      <a class="c-lean" href="https://faiththruphysics.com/lean4/"><b>✓</b> Lean 4 Verified</a>
-      <a class="c-z3" href="https://faiththruphysics.com/proof-explorer/"><b>✓</b> Z3 Checked</a>
-      <a class="c-zen" href="https://zenodo.org/communities/theophysics/" target="_blank" rel="noopener"><b>58</b> Zenodo Papers</a>
-      <a class="c-iso" href="Isomorphisms.html"><b>10</b> Isomorphisms Proved</a>
-    </div>
+
   </div>
 </section>
 <div class="gradient-line"></div>
 <!-- END:COMPONENT:hero:title-strip -->
+
+<!-- BEGIN:COMPONENT:section:proof-boxes -->
+<section class="pb" id="proof-boxes" data-component="section" data-name="proof-boxes">
+  <div class="pb-grid" id="credentials">
+    <a class="pb-b c-lean" href="https://faiththruphysics.com/lean4/"><b>✓</b><span>Lean 4 Verified</span><small>machine-checked proofs</small></a>
+    <a class="pb-b c-z3" href="https://faiththruphysics.com/proof-explorer/"><b>✓</b><span>Z3 Checked</span><small>solver-tested claims</small></a>
+    <a class="pb-b c-zen" href="https://zenodo.org/communities/theophysics/"><b>58</b><span>Zenodo Papers</span><small>published, DOI on record</small></a>
+    <a class="pb-b c-iso" href="/isomorphism/"><b>10</b><span>Isomorphisms Proved</span><small>physics ↔ theology</small></a>
+  </div>
+</section>
+<!-- END:COMPONENT:section:proof-boxes -->
+
 
 <!-- ═══════════════════════════════════════════════════════════════
      SECTION: VIDEO PREVIEWS
@@ -1103,7 +1122,8 @@ a.skip-link:focus{top:0}
    Renders into #siteFooter or #hubFooter automatically, or call renderSiteFooter(el). */
 window.FOOTER_BLOCKS = [
   {kicker: "Start Here", links: [
-    {g: "⌂", label: "Home", href: "Home Page v2.html", note: "all series"},
+    {g: "⌂", label: "Series Home", href: "/mda/", note: "MDA"},
+    {g: "◇", label: "All Series", href: "/", note: "faiththruphysics.com"},
     {g: "★", label: "Master Story", href: "Home Page v2.html#master-story", note: "one read"},
     {g: "◆", label: "Moral Decline", href: "MDA Landing.html", note: "Act 1"},
     {g: "⊞", label: "All Subdomains", href: "Subdomains.html", note: "hub"}
@@ -1189,7 +1209,7 @@ window.FOOTER_BLOCKS = [
   q('#series-title').textContent=s.title; q('.ts-kick').textContent=s.kicker; q('.ts-sub').textContent=s.tagline;
   document.title=s.title+' — Series Home';
   const cls={lean:'c-lean',z3:'c-z3',zen:'c-zen',iso:'c-iso'};
-  q('#credentials').innerHTML=SERIES.credentials.map(x=>`<a class="${cls[x.kind]||''}" href="${x.href}"><b>${x.strong}</b> ${x.label}</a>`).join('');
+  q('#credentials').innerHTML=SERIES.credentials.map(x=>`<a class="pb-b ${cls[x.kind]||''}" href="${x.href}"><b>${x.strong}</b><span>${x.label}</span><small>${x.sub||''}</small></a>`).join('');
 })();
 
 /* ═══════ COMPONENT:script:scroll-header ═══════ */

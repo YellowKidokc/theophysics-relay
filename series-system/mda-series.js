@@ -27,24 +27,28 @@ window.SERIES = {
   {
    "kind": "lean",
    "label": "Lean 4 Verified",
+   "sub": "machine-checked proofs",
    "strong": "✓",
    "href": "https://faiththruphysics.com/lean4/"
   },
   {
    "kind": "z3",
    "label": "Z3 Checked",
+   "sub": "solver-tested claims",
    "strong": "✓",
    "href": "https://faiththruphysics.com/proof-explorer/"
   },
   {
    "kind": "zen",
    "label": "Zenodo Papers",
+   "sub": "published, DOI on record",
    "strong": "58",
    "href": "https://zenodo.org/communities/theophysics/"
   },
   {
    "kind": "iso",
    "label": "Isomorphisms Proved",
+   "sub": "physics ↔ theology",
    "strong": "10",
    "href": "/isomorphism/"
   }
